@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #111315;
+  --surface: rgba(20, 23, 26, 0.8);
+  --surface-strong: rgba(31, 36, 40, 0.92);
+  --text-primary: #f5f7f9;
+  --text-secondary: rgba(245, 247, 249, 0.88);
+  --text-muted: rgba(214, 220, 226, 0.72);
+  --line: rgba(255, 255, 255, 0.1);
+  --accent: #34d399;
+  --accent-2: #fb7185;
+  --accent-3: #f4d35e;
+  --shadow: 0 28px 70px rgba(0, 0, 0, 0.22);
+  --hero-overlay-start: rgba(8, 11, 13, 0.82);
+  --hero-overlay-end: rgba(17, 19, 21, 0.52);
+  --hero-text-strong: #ffffff;
+  --hero-text: rgba(255, 255, 255, 0.9);
+  --hero-text-muted: rgba(255, 255, 255, 0.78);
+  --hero-chip-bg: rgba(17, 19, 21, 0.36);
+  --hero-chip-border: rgba(255, 255, 255, 0.12);
+  --hero-card-bg: rgba(14, 17, 19, 0.46);
+  --hero-card-border: rgba(255, 255, 255, 0.12);
+  --ambient-grid: linear-gradient(
+    0deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.03) 50%,
+    transparent 100%
+  );
+}
+
+[data-theme='light'] {
+  --bg: #f3f5f3;
+  --surface: rgba(255, 255, 255, 0.74);
+  --surface-strong: rgba(248, 250, 248, 0.96);
+  --text-primary: #15191d;
+  --text-secondary: rgba(21, 25, 29, 0.84);
+  --text-muted: rgba(60, 68, 75, 0.78);
+  --line: rgba(21, 25, 29, 0.08);
+  --accent: #0f766e;
+  --accent-2: #e11d48;
+  --accent-3: #b7791f;
+  --shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
+  --hero-overlay-start: rgba(10, 14, 17, 0.7);
+  --hero-overlay-end: rgba(21, 25, 29, 0.38);
+  --hero-text-strong: #ffffff;
+  --hero-text: rgba(255, 255, 255, 0.92);
+  --hero-text-muted: rgba(255, 255, 255, 0.78);
+  --hero-chip-bg: rgba(17, 22, 25, 0.34);
+  --hero-chip-border: rgba(255, 255, 255, 0.12);
+  --hero-card-bg: rgba(20, 24, 28, 0.38);
+  --hero-card-border: rgba(255, 255, 255, 0.12);
+  --ambient-grid: linear-gradient(
+    0deg,
+    transparent 0%,
+    rgba(21, 25, 29, 0.035) 50%,
+    transparent 100%
+  );
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+*::selection {
+  background: color-mix(in oklab, var(--accent) 48%, transparent);
+  color: var(--text-primary);
+}
+
+@theme {
+  --font-display: 'Poppins', sans-serif;
+}
+
+@layer components {
+  .container-shell {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-6 lg:px-8;
+  }
+
+  .section-spacing {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+
+  .surface-panel {
+    @apply rounded-[28px] border p-6 sm:p-7;
+    border-color: var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(24px);
+  }
+
+  .eyebrow {
+    @apply inline-flex rounded-full border px-3 py-1 text-xs font-semibold uppercase;
+    border-color: var(--line);
+    color: var(--text-muted);
+    background: color-mix(in oklab, var(--surface-strong) 90%, transparent);
+    letter-spacing: 0.14em;
+  }
+
+  .pill {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-sm font-medium;
+    color: var(--text-secondary);
+    background: color-mix(in oklab, var(--surface-strong) 88%, transparent);
+    border: 1px solid var(--line);
+  }
+
+  .primary-button {
+    @apply inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition duration-300;
+    color: #111315;
+    background: linear-gradient(135deg, var(--accent), color-mix(in oklab, var(--accent-3) 72%, white));
+    box-shadow: 0 18px 40px color-mix(in oklab, var(--accent) 28%, transparent);
+  }
+
+  .primary-button:hover {
+    transform: translateY(-2px);
+  }
+
+  .secondary-button {
+    @apply inline-flex items-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold transition duration-300;
+    color: var(--text-primary);
+    border-color: var(--line);
+    background: color-mix(in oklab, var(--surface) 90%, transparent);
+    backdrop-filter: blur(20px);
+  }
+
+  .secondary-button:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--accent) 50%, var(--line));
+  }
+
+  .hero-link {
+    @apply inline-flex items-center gap-2 rounded-full border px-3 py-2 transition duration-300;
+    border-color: var(--hero-chip-border);
+    background: var(--hero-chip-bg);
+    backdrop-filter: blur(18px);
+  }
+
+  .hero-link:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--hero-chip-border) 70%, white 30%);
+  }
+
+  .nav-blur {
+    background: color-mix(in oklab, var(--bg) 78%, transparent);
+    backdrop-filter: blur(22px);
+  }
+
+  .hero-stat-card {
+    border: 1px solid var(--hero-card-border);
+    background: var(--hero-card-bg);
+  }
+
+  .hero-backdrop {
+    background-size: cover;
+    background-position: center;
+  }
+
+  .page-intro-backdrop {
+    background-size: cover;
+    background-position: center;
+  }
+
+  .ambient-grid {
+    background-image: var(--ambient-grid);
+  }
+
+  .form-input {
+    @apply w-full rounded-[18px] border px-4 py-3 text-base outline-none transition duration-300;
+    border-color: var(--line);
+    background: color-mix(in oklab, var(--surface-strong) 88%, transparent);
+    color: var(--text-primary);
+  }
+
+  .form-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .form-input:focus {
+    border-color: color-mix(in oklab, var(--accent) 62%, var(--line));
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 16%, transparent);
+  }
+}
